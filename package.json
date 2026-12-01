@@ -1,0 +1,25 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "Advent of Code 2026",
+  "homepage": "https://github.com/SergioTx/AOC-2026#readme",
+  "bugs": {
+    "url": "https://github.com/SergioTx/AOC-2026/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SergioTx/AOC-2026.git"
+  },
+  "license": "MIT",
+  "author": "SergioTx",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.ts",
+    "watch": "node index.ts --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.81.0"
+  }
+}
