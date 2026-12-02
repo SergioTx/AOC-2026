@@ -1,8 +1,5 @@
 import fs from 'fs';
 
-const input = fs.readFileSync('src/01/input.txt');
-const lines = input.toString().split('\n');
-
 function transformToDictionary(lines: string[]) {
   const dictionary: Record<string, number> = {};
   for (const line of lines) {
@@ -61,5 +58,10 @@ export function b(lines: string[]) {
   return leastFrequent.reduce((a, b) => a * b, 1);
 }
 
-// console.log(a(lines));
-// console.log(b(lines));
+if (import.meta.main) {
+  const input = fs.readFileSync('src/01/input.txt');
+  const lines = input.toString().split('\n');
+
+  console.log(a(lines));
+  console.log(b(lines));
+}

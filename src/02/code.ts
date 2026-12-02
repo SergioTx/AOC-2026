@@ -1,7 +1,5 @@
 import fs from 'fs';
 
-const input = fs.readFileSync('src/02/input.txt');
-
 const RED = 'r';
 const ORANGE = 'o';
 const YELLOW = 'y';
@@ -28,15 +26,13 @@ export function a(input: string) {
 }
 
 export function b(input: string) {
-  const letters = input.split('');
-  const firstLetter = FIRST_LETTER;
-
-  const sortedPattern = [firstLetter].concat(
-    PATTERN.slice(PATTERN.indexOf(firstLetter) + 1)
-      .concat(PATTERN.slice(0, PATTERN.indexOf(firstLetter)))
+  const sortedPattern = [FIRST_LETTER].concat(
+    PATTERN.slice(PATTERN.indexOf(FIRST_LETTER) + 1)
+      .concat(PATTERN.slice(0, PATTERN.indexOf(FIRST_LETTER)))
       .toReversed()
   );
 
+  const letters = input.split('');
   const rearrangedInput = sortedPattern
     .flatMap((letter) => {
       const count = letters.filter((l) => l === letter).length;
@@ -46,5 +42,9 @@ export function b(input: string) {
   return a(rearrangedInput);
 }
 
-// console.log(a(input.toString()));
-// console.log(b(input.toString()));
+if (import.meta.main) {
+  const input = fs.readFileSync('src/02/input.txt');
+
+  console.log(a(input.toString()));
+  console.log(b(input.toString()));
+}
