@@ -49,17 +49,17 @@ function getLeastFrequent(dictionary: Record<string, number>) {
   return leastFrequent.map(([key, value]) => +key);
 }
 
-function a(lines: string[]) {
+export function a(lines: string[]) {
   const dictionary = transformToDictionary(lines);
   const mostFrequent = getMostFrequent(dictionary);
   return mostFrequent.reduce((a, b) => a * b, 1);
 }
 
-function b(lines: string[]) {
+export function b(lines: string[]) {
   const dictionary = transformToDictionary(lines);
   const leastFrequent = getLeastFrequent(dictionary);
   return leastFrequent.reduce((a, b) => a * b, 1);
 }
 
-console.log(a(lines));
-console.log(b(lines));
+// console.log(a(lines));
+// console.log(b(lines));

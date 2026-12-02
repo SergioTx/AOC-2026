@@ -16,7 +16,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.ts",
-    "watch": "node index.ts --watch"
+    "watch": "node index.ts --watch",
+    "test": "node --test --watch --"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
