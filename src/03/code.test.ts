@@ -91,17 +91,90 @@ describe('3a', () => {
   ] satisfies TestCase<typeof a> as TestCase<typeof a>;
 
   for (const [input, expected] of cases) {
-    it(`returns ${expected} for ${input}`, () => {
+    it(`returns ${expected} for ${input.replaceAll('\n', ' ')}`, () => {
       assert.strictEqual(a(input), expected);
     });
   }
 });
 
 describe('3b', () => {
-  const cases = [] satisfies TestCase<typeof b> as TestCase<typeof b>;
+  const cases = [
+    [
+      `#...#
+.....
+.....
+.....
+#...#`,
+      1,
+    ],
+    [
+      `.#...
+....#
+.....
+#....
+...#.`,
+      1,
+    ],
+    [
+      `..#..
+.....
+#...#
+.....
+..#..`,
+      1,
+    ],
+    [
+      `....#..
+.......
+#......
+.......
+......#
+.......
+..#....`,
+      1,
+    ],
+    [
+      `#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#`,
+      6,
+    ],
+    [
+      `..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`,
+      6,
+    ],
+    [
+      `#.###
+.##.#
+##.##
+.#.#.
+.##.#`,
+      5,
+    ],
+    [
+      `#######
+#######
+#######
+#######
+#######
+#######
+#######`,
+      196,
+    ],
+  ] satisfies TestCase<typeof b> as TestCase<typeof b>;
 
   for (const [input, expected] of cases) {
-    it(`returns ${expected} for ${input}`, () => {
+    it(`returns ${expected} for ${input.replaceAll('\n', ' ')}`, () => {
       assert.strictEqual(b(input), expected);
     });
   }
