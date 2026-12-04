@@ -1,14 +1,18 @@
 # --- Day 3: Foggy Forest ---
 
-The train comes to a stop in a large, misty forest. The Elves are here for petrichor, and they need the highest quality petrichor possible. The best petrichor comes from natural forests, but the Elves are having trouble remembering whether this part of the forest is natural or artificial.
+Full puzzle text: <https://adventofcode.com/2026/day/3>
 
-The local afforestation protocols call for trees in artificial forests to be somewhat evenly spaced, causing them to sometimes appear in predictable arrangements. Even if the forest has been left unattended for a while, these predictable arrangements can sometimes still be detected.
+## Part 1 (summary)
 
-That's where you come in. The Elves hand you a map of all of the trees in the area (your puzzle input).
+The puzzle input is a grid map where `#` is a tree and `.` is empty ground.
 
-The map is a grid where each position either contains a tree (#) or just ground (.). Your job is to count the number of times that four trees occur exactly at the four corners of a grid-aligned square.
+Count the squares whose four corners are all trees, considering only squares
+aligned with the grid (sides parallel to the rows and columns). Squares of any
+size count, and the same tree can be a corner of several squares.
 
-For example, each of these small maps contains one square:
+### Examples
+
+Expected count: `1`
 
 ```txt
 #...#
@@ -42,7 +46,7 @@ For example, each of these small maps contains one square:
 .##.#
 ```
 
-These maps each contain two squares:
+Expected count: `2`
 
 ```txt
 #..#
@@ -77,7 +81,7 @@ These maps each contain two squares:
 ..##.
 ```
 
-This map contains 5 squares (four small and one large):
+Expected count: `5` (four small squares plus one large one)
 
 ```txt
 #.#.#
@@ -87,7 +91,7 @@ This map contains 5 squares (four small and one large):
 #.#.#
 ```
 
-This map contains 30 squares:
+Expected count: `30`
 
 ```txt
 #####
@@ -97,13 +101,15 @@ This map contains 30 squares:
 #####
 ```
 
-Analyze your map of all the trees in the area. How many squares does the map contain?
+## Part 2 (summary)
 
-## --- Part Two ---
+Squares no longer have to be aligned with the grid: count every set of four
+trees that forms the corners of a square at any rotation. Grid-aligned squares
+still count.
 
-As you're finishing your analysis, one of the Elves points out that the local afforestation protocols don't actually require that the trees be planted in a grid-aligned way. The resulting squares might be rotated!
+### Examples
 
-Your job is once again to count squares, but now, you'll need to include squares at any rotation. For example, these maps each contain one square:
+Expected count: `1`
 
 ```txt
 #...#
@@ -139,7 +145,7 @@ Your job is once again to count squares, but now, you'll need to include squares
 ..#....
 ```
 
-These maps each contain 6 squares (four small squares, a medium square, and a large square):
+Expected count: `6` (four small squares, one medium, one large)
 
 ```txt
 #..#..#
@@ -161,7 +167,7 @@ These maps each contain 6 squares (four small squares, a medium square, and a la
 ....#..
 ```
 
-This map contains 5 squares:
+Expected count: `5`
 
 ```txt
 #.###
@@ -171,7 +177,7 @@ This map contains 5 squares:
 .##.#
 ```
 
-This map contains 196 squares:
+Expected count: `196`
 
 ```txt
 #######
@@ -182,5 +188,3 @@ This map contains 196 squares:
 #######
 #######
 ```
-
-Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
