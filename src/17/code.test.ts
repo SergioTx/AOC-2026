@@ -4,7 +4,7 @@ import { a, b } from './code.ts';
 
 type TestCase<T extends (...args: any) => any> = ReadonlyArray<readonly [string, ReturnType<T>]>;
 
-describe('17a', () => {
+describe.skip('17a', () => {
   const cases = [] satisfies TestCase<typeof a> as TestCase<typeof a>;
 
   for (const [input, expected] of cases) {
@@ -14,7 +14,7 @@ describe('17a', () => {
   }
 });
 
-describe('17b', () => {
+describe.skip('17b', () => {
   const cases = [] satisfies TestCase<typeof b> as TestCase<typeof b>;
 
   for (const [input, expected] of cases) {
