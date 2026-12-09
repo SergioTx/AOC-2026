@@ -4,8 +4,15 @@ import { a, b } from './code.ts';
 
 type TestCase<T extends (...args: any) => any> = ReadonlyArray<readonly [string, ReturnType<T>]>;
 
-describe.skip('8a', () => {
-  const cases = [] satisfies TestCase<typeof a> as TestCase<typeof a>;
+describe('8a', () => {
+  const cases = [
+    [
+      `Seed: abcde
+Password start: 60
+Password length: 8`,
+      'dceacbed',
+    ],
+  ] satisfies TestCase<typeof a> as TestCase<typeof a>;
 
   for (const [input, expected] of cases) {
     it(`returns ${expected} for ${input}`, () => {
