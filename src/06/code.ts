@@ -100,7 +100,6 @@ function getGridOffset(
 
     return [xOffset, yOffset];
   });
-  console.log({ offsets });
   const isValid = offsets.every(([xOffset, yOffset]) => xOffset === offsets[0][0] && yOffset === offsets[0][1]);
   return isValid ? { xOffset: offsets[0][0], yOffset: offsets[0][1] } : null;
 }
