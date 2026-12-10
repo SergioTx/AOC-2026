@@ -26,12 +26,4 @@ D is between E and B`,
   }
 });
 
-describe.skip('7b', () => {
-  const cases = [] satisfies TestCase<typeof b> as TestCase<typeof b>;
-
-  for (const [input, expected] of cases) {
-    it(`returns ${expected} for ${input}`, () => {
-      assert.strictEqual(b(input), expected);
-    });
-  }
-});
+// No test cases for 7b

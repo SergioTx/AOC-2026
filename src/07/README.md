@@ -20,3 +20,7 @@ D is between E and B
 ```
 
 In this example, `SHOVEL` is at `10185,13797`.
+
+## Part 2 (summary)
+
+Resolve the location instructions again and find the coordinates of location `X`.
