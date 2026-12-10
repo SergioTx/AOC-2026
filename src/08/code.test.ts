@@ -21,8 +21,15 @@ Password length: 8`,
   }
 });
 
-describe.skip('8b', () => {
-  const cases = [] satisfies TestCase<typeof b> as TestCase<typeof b>;
+describe('8b', () => {
+  const cases = [
+    [
+      `Seed: abcde
+Password start: 60
+Password length: 8`,
+      'edebcaac',
+    ],
+  ] satisfies TestCase<typeof b> as TestCase<typeof b>;
 
   for (const [input, expected] of cases) {
     it(`returns ${expected} for ${input}`, () => {

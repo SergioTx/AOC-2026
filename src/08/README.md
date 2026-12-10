@@ -15,3 +15,17 @@ Password length: 8
 ```
 
 The password is `dceacbed`.
+
+## Part 2 (summary)
+
+Add `100_000_000_000_000` to the password start, then run the string extension algorithm until the extended string is long enough and read the requested password range.
+
+### Example
+
+```txt
+Seed: abcde
+Password start: 60
+Password length: 8
+```
+
+The adjusted password start is `100000000000060`. The resulting password is `edebcaac`.
