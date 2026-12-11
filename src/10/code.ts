@@ -5,16 +5,11 @@ const SHELTER = 'S';
 const WALL = '#';
 const EMPTY = '.';
 
-function logMaze(maze: string[][]) {
-  console.log(maze.map((row) => row.join('')).join('\n'));
-}
-
 function moveRobot(maze: string[][], x: number, y: number, steps: number): number {
   if (x < 0 || y < 0 || x >= maze.length || y >= maze[0].length) {
     return Infinity;
   }
   if (maze[x][y] === SHELTER) {
-    console.log('-----> found shelter', steps);
     return steps;
   }
   if (maze[x][y] === WALL) return Infinity;
@@ -35,14 +30,10 @@ function moveRobot(maze: string[][], x: number, y: number, steps: number): numbe
 }
 
 function getRobotMinPath(maze: string[][], x: number, y: number): number {
-  console.log('----------------> Getting min path for robot at:', x, y);
-
   const pathUp = moveRobot(maze, x, y + 1, 1) ?? Infinity;
   const pathDown = moveRobot(maze, x, y - 1, 1) ?? Infinity;
   const pathRight = moveRobot(maze, x + 1, y, 1) ?? Infinity;
   const pathLeft = moveRobot(maze, x - 1, y, 1) ?? Infinity;
-
-  logMaze(maze);
 
   return Math.min(pathUp, pathDown, pathRight, pathLeft);
 }
